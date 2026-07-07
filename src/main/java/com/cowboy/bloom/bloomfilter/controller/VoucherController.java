@@ -31,7 +31,8 @@ public class VoucherController {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(voucherService.createVoucher(voucher));
     }
-
+    // Put a voucher into the DB, without involving the bloom filter, just to have some way of adding "missing from the 
+    // bloom filter" to tesk proper behaviour.
     @PostMapping("/no")
     public ResponseEntity<Voucher> createNoCache(@RequestBody Voucher voucher) {
         return ResponseEntity.status(HttpStatus.CREATED)
